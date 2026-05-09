@@ -8,6 +8,8 @@ import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import tools.jackson.databind.ObjectMapper;
 
+import java.util.Map;
+
 @SpringBootTest
 class RedisStringTest {
     @Autowired
@@ -37,6 +39,16 @@ class RedisStringTest {
         User user1 = mapper.readValue(json, User.class);
 
         System.out.println(user1);
+
+    }
+
+    @Test
+    void name() {
+        stringRedisTemplate.opsForHash().put("user:101", "name", "Alice");
+        stringRedisTemplate.opsForHash().put("user:101", "age", "16");
+
+        Map<Object, Object> entries = stringRedisTemplate.opsForHash().entries("user:101");
+        System.out.println("entries = " + entries);
 
     }
 }
